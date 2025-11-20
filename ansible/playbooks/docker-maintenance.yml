@@ -1,0 +1,10 @@
+ ---
+- name: Clean and restart docker
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: Restart Docker Services
+      ansible.builtin.systemd:
+        name: docker
+        state: restarted

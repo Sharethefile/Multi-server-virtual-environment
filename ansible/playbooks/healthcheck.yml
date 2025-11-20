@@ -1,0 +1,27 @@
+---
+- name: System health check
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: Check disk usage
+      ansible.builtin.shell: df -h /
+      register: diskcheck
+
+    - ansible.builtin.debug:
+        var: diskcheck.stdout
+
+    - name: Check memory
+      ansible.builtin.shell: free -h
+      register: memcheck
+
+    - ansible.builtin.debug:
+        var: memcheck.stdout
+
+    - name: Check running containers
+      community.docker.docker_container_info:
+        name: all
+      register: containerinfo
+
+    - ansible.builtin.debug:
+        var: containerinfo

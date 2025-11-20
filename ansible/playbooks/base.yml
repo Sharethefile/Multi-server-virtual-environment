@@ -1,0 +1,23 @@
+---
+- name: Base System prep on all servers
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: Update apt cache
+      ansible.builtin.apt:
+        update_cache: yes
+
+    - name: Upgrade all packages
+      ansible.builtin.apt:
+        upgrade: dist
+
+    - name: Install essential packages
+      ansible.builtin.apt:
+        name:
+          - curl
+          - vim
+          - git
+          - htop
+          - unzip
+        state: present

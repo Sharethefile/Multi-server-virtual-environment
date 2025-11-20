@@ -1,0 +1,32 @@
+# Nextcloud using Docker
+services:
+  nextcloud:
+    image: nextcloud:latest
+    container_name: nextcloud-app
+    restart: always
+    ports:
+      - "8080:80"
+    volumes:
+      - nextcloud-data:/var/www/html
+    depends_on:
+      - db
+      - redis
+  db:
+    image: mariadb:11
+    container_name: nextcloud-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: nextcloud
+      MYSQL_USER: nextcloud
+      MYSQL_PASSWORD: RuNN#R
+    volumes:
+      - mariadb-data:/var/lib/mysql
+
+  redis:
+    image: redis:alpine
+    container_name: nextcloud-redis
+    restart: always
+volumes:
+  nextcloud-data:
+  mariadb-data:

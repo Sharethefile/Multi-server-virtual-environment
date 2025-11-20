@@ -1,0 +1,1 @@
+Traefik has /certs /config/traefik /docker-compose.yml
